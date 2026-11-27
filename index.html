@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>测你骨子里是南方还是北方人格</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<style>
+:root{
+  --bg:#eef3f4; --paper:#f8fbfb; --card:#ffffff;
+  --ink:#2b3338; --soft:#5d6a70; --faint:#98a6ac;
+  --blue:#4f7f9e; --blue-deep:#36607a; --blue-soft:#e3eef3;
+  --ochre:#b8893f; --ochre-soft:#f4e8d2; --green:#5f9e94;
+  --line:#e2ebee; --radius:24px; --shadow:0 12px 34px rgba(70,100,110,.13);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;}
+body{
+  font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:
+    radial-gradient(1100px 680px at 85% -10%, rgba(184,137,63,.16), transparent 60%),
+    radial-gradient(900px 600px at -10% 110%, rgba(79,127,158,.15), transparent 55%),
+    var(--bg);
+  color:var(--ink); min-height:100vh; line-height:1.6;
+}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px;}
+.view{display:none;animation:fadeIn .45s ease both;}
+.view.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+
+#home{min-height:100vh;padding:40px 0;}
+#home.active{display:flex;flex-direction:column;justify-content:center;}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:42px 30px 34px;position:relative;overflow:hidden;}
+.hero .blob{position:absolute;width:180px;height:180px;border-radius:50%;filter:blur(10px);opacity:.5;}
+.hero .blob.b1{background:var(--blue-soft);top:-60px;right:-50px;}
+.hero .blob.b2{background:var(--ochre-soft);bottom:-70px;left:-60px;}
+.hero .inner{position:relative;}
+.hero .kicker{letter-spacing:.3em;font-size:12px;color:var(--ochre);margin-bottom:18px;}
+.hero h1{font-weight:900;font-size:30px;line-height:1.4;margin-bottom:16px;}
+.hero h1 .hl{color:var(--blue-deep);}
+.hero p.desc{color:var(--soft);font-size:15px;margin-bottom:26px;}
+.tag-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px;}
+.tag{font-size:13px;color:var(--blue-deep);background:var(--blue-soft);border-radius:999px;padding:6px 14px;}
+.meta-row{display:flex;gap:18px;padding:16px 0 26px;border-top:1px dashed var(--line);}
+.meta-row .m{flex:1;text-align:center;}
+.meta-row .m b{display:block;font-size:22px;color:var(--blue-deep);}
+.meta-row .m span{font-size:12px;color:var(--faint);}
+.btn{display:block;width:100%;border:none;cursor:pointer;font-family:inherit;font-size:17px;font-weight:700;letter-spacing:.14em;color:#fff;background:linear-gradient(135deg,var(--blue),var(--blue-deep));padding:17px 20px;border-radius:18px;box-shadow:0 12px 24px rgba(54,96,122,.3);transition:transform .18s ease,box-shadow .18s ease;}
+.btn:active{transform:translateY(2px);}
+.btn.ghost{background:transparent;color:var(--blue-deep);border:1.5px solid var(--blue);box-shadow:none;margin-top:14px;}
+.disclaimer{margin-top:22px;text-align:center;font-size:12px;color:var(--faint);}
+
+#quiz{padding:28px 0 40px;}
+.quiz-head{display:flex;align-items:center;gap:14px;margin-bottom:14px;}
+.quiz-head .step{font-size:14px;color:var(--soft);white-space:nowrap;font-weight:500;}
+.progress{flex:1;height:9px;background:#e4ecef;border-radius:999px;overflow:hidden;}
+.progress i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--ochre),var(--blue));transition:width .4s ease;}
+.q-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:30px 24px 24px;margin-top:10px;}
+.q-index{font-size:12px;letter-spacing:.25em;color:var(--ochre);margin-bottom:12px;}
+.q-title{font-size:21px;font-weight:700;line-height:1.55;margin-bottom:24px;}
+.opts{display:flex;flex-direction:column;gap:14px;}
+.opt{display:flex;gap:14px;align-items:flex-start;cursor:pointer;border:1.5px solid var(--line);border-radius:18px;padding:16px;background:var(--paper);transition:all .18s ease;}
+.opt:hover{border-color:var(--blue);}
+.opt .badge{flex:0 0 30px;height:30px;border-radius:10px;background:#eef0e6;color:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;}
+.opt .txt{font-size:15.5px;color:var(--ink);}
+.opt.selected{border-color:var(--blue);background:var(--blue-soft);}
+.opt.selected .badge{background:var(--blue);color:#fff;}
+.quiz-foot{display:flex;gap:12px;margin-top:22px;}
+.quiz-foot .btn{flex:1;}
+.btn-back{flex:0 0 48px;border:1.5px solid var(--line);background:var(--card);border-radius:18px;color:var(--soft);font-size:18px;cursor:pointer;}
+.q-card.enter{animation:qIn .38s ease both;}
+@keyframes qIn{from{opacity:0;transform:translateX(26px);}to{opacity:1;transform:translateX(0);}}
+
+#result{padding:30px 0 50px;}
+.result-card{background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);overflow:hidden;}
+.result-banner{padding:40px 26px 30px;text-align:center;color:#fff;}
+.result-banner .r-kicker{letter-spacing:.28em;font-size:12px;opacity:.9;margin-bottom:14px;}
+.result-banner .r-avatar{width:84px;height:84px;margin:0 auto 16px;border-radius:28px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;}
+.result-banner .r-name{font-size:28px;font-weight:900;letter-spacing:.06em;}
+.result-banner .r-cat{margin-top:8px;font-size:14px;opacity:.92;}
+.r-quote{margin:0 26px;padding:22px 20px;background:var(--ochre-soft);border-left:3px solid var(--ochre);border-radius:0 16px 16px 0;font-size:17px;font-weight:500;color:var(--ink);margin-top:24px;}
+.r-body{padding:26px 26px 10px;}
+.r-block{margin-bottom:24px;}
+.r-block h3{font-size:16px;color:var(--blue-deep);margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+.r-block h3::before{content:"";width:8px;height:8px;background:var(--ochre);border-radius:3px;transform:rotate(45deg);}
+.r-block p{font-size:15px;color:var(--soft);}
+.trait-list{display:flex;flex-wrap:wrap;gap:10px;}
+.trait-list span{background:var(--blue-soft);color:var(--blue-deep);border-radius:999px;padding:7px 14px;font-size:13.5px;}
+.egg{background:var(--paper);border:1px dashed var(--ochre);border-radius:16px;padding:16px 18px;font-size:14px;color:var(--ochre);}
+.bars{display:flex;flex-direction:column;gap:12px;}
+.bar-row{display:flex;align-items:center;gap:12px;}
+.bar-row .bl{flex:0 0 64px;font-size:13px;color:var(--soft);}
+.bar-row .bt{flex:1;height:9px;background:#eee3c9;border-radius:999px;overflow:hidden;}
+.bar-row .bt i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--ochre),var(--blue));}
+.bar-row .bv{flex:0 0 30px;text-align:right;font-size:12px;color:var(--faint);}
+.r-note{font-size:12px;color:var(--faint);margin-top:8px;}
+.result-actions{padding:0 26px 30px;}
+.share-tip{text-align:center;font-size:12px;color:var(--faint);margin:18px 0 0;}
+
+@media (max-width:480px){
+  .hero{padding:32px 22px 26px;}
+  .hero h1{font-size:25px;}
+  .q-card{padding:24px 18px 18px;}
+  .q-title{font-size:19px;}
+  .result-banner .r-name{font-size:24px;}
+  .r-body{padding:22px 20px 8px;}
+  .result-actions{padding:0 20px 26px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section id="home" class="view active">
+    <div class="hero">
+      <div class="blob b1"></div><div class="blob b2"></div>
+      <div class="inner">
+        <div class="kicker">地 域 气 质 人 格 测 算</div>
+        <h1>测你骨子里<br>是<span class="hl">南方还是北方人格</span></h1>
+        <p class="desc">不考地理分界、不贴地域标签，从性格做派、待人方式、情绪表达和生活偏好里，看你的气质更接近哪一类地域人格。</p>
+        <div class="tag-row">
+          <span class="tag">哈尔滨</span><span class="tag">福州</span><span class="tag">宁波</span>
+          <span class="tag">郑州</span><span class="tag">无锡</span><span class="tag">拉萨</span><span class="tag">香港</span>
+        </div>
+        <div class="meta-row">
+          <div class="m"><b>40</b><span>道情境选择题</span></div>
+          <div class="m"><b>7</b><span>类地域人格</span></div>
+          <div class="m"><b>3</b><span>分钟左右</span></div>
+        </div>
+        <button type="button" class="btn" onclick="startQuiz()">开 始 测 试</button>
+        <p class="disclaimer">本测试仅供趣味性格联想，不代表真实地域归属，不构成专业心理诊断。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="quiz" class="view">
+    <div class="quiz-head">
+      <span class="step" id="stepText">1 / 40</span>
+      <div class="progress"><i id="barFill"></i></div>
+    </div>
+    <div class="q-card" id="qCard">
+      <div class="q-index" id="qIndex">第 1 题</div>
+      <div class="q-title" id="qTitle"></div>
+      <div class="opts" id="opts"></div>
+    </div>
+    <div class="quiz-foot">
+      <button type="button" class="btn-back" id="btnBack" onclick="prevQ()">←</button>
+      <button type="button" class="btn" id="btnNext" onclick="nextQ()">下一题</button>
+    </div>
+  </section>
+
+  <section id="result" class="view">
+    <div class="result-card" id="resultCard"></div>
+    <div class="result-actions">
+      <button type="button" class="btn ghost" onclick="restart()">再 测 一 次</button>
+      <p class="share-tip">截图保存本页，看看你的地域人格倾向。</p>
+    </div>
+  </section>
+
+</div>
+
+<script>
+const DIMS = {
+  north:    {label:"北地豪爽"},
+  south:    {label:"南地温润"},
+  coastopen:{label:"沿海开放"},
+  central:  {label:"中原厚重"},
+  watery:   {label:"水乡灵秀"},
+  west:     {label:"西部豁达"},
+  urban:    {label:"都市精明"}
+};
+
+const QUESTIONS = [
+  {q:"你待人接物的第一反应？", options:[
+    {t:"热情大方、主动搭话", d:"north"},
+    {t:"温和内敛、先观察再开口", d:"south"},
+    {t:"随和开放、容易聊到一起", d:"coastopen"},
+    {t:"厚道实在、不玩虚的", d:"central"}
+  ]},
+  {q:"情绪上来时，你更？", options:[
+    {t:"心思灵巧、反应细腻", d:"watery"},
+    {t:"看得开、不往心里去", d:"west"},
+    {t:"脑子转得快、理性应对", d:"urban"},
+    {t:"直来直去、情绪写在脸上", d:"north"}
+  ]},
+  {q:"你更习惯哪种社交节奏？", options:[
+    {t:"慢热含蓄、慢慢熟悉", d:"south"},
+    {t:"乐于认识新朋友、圈子开放", d:"coastopen"},
+    {t:"守着熟人、圈子稳定", d:"central"},
+    {t:"灵动机敏、社交有分寸", d:"watery"}
+  ]},
+  {q:"朋友相处，你更看重？", options:[
+    {t:"讲义气、能共进退", d:"north"},
+    {t:"体贴照顾、彼此暖心", d:"south"},
+    {t:"随遇而安、轻松自在", d:"west"},
+    {t:"讲效率、互利相处", d:"urban"}
+  ]},
+  {q:"你表达关心的方式？", options:[
+    {t:"实在帮忙、落到行动上", d:"central"},
+    {t:"细腻留意、说话体贴", d:"watery"},
+    {t:"爽朗招呼、热络相待", d:"north"},
+    {t:"温和委婉、顾及对方感受", d:"south"}
+  ]},
+  {q:"面对分歧，你倾向？", options:[
+    {t:"开放听听不同意见", d:"coastopen"},
+    {t:"宽厚退让、不较真", d:"west"},
+    {t:"讲规矩、按道理来", d:"central"},
+    {t:"机灵周旋、化解僵局", d:"urban"}
+  ]},
+  {q:"你骨子里的性格底色？", options:[
+    {t:"豪爽磊落、不拘小节", d:"north"},
+    {t:"温润柔和、包容细腻", d:"south"},
+    {t:"通达随和、接纳新鲜", d:"coastopen"},
+    {t:"稳重厚道、踏实可靠", d:"central"}
+  ]},
+  {q:"你更偏爱的生活节奏？", options:[
+    {t:"灵动轻巧、心思活络", d:"watery"},
+    {t:"洒脱自在、不紧不慢", d:"west"},
+    {t:"高效紧凑、讲究效率", d:"urban"},
+    {t:"热热闹闹、干脆痛快", d:"north"}
+  ]},
+  {q:"你待人处事的分寸感？", options:[
+    {t:"含蓄委婉、留有余地", d:"south"},
+    {t:"开放松弛、不设防", d:"coastopen"},
+    {t:"本分守礼、有板有眼", d:"central"},
+    {t:"灵巧机敏、看人说话", d:"watery"}
+  ]},
+  {q:"遇到陌生人，你？", options:[
+    {t:"主动攀谈、很快熟络", d:"north"},
+    {t:"礼貌客气、保持距离", d:"south"},
+    {t:"大方交流、不怯生", d:"coastopen"},
+    {t:"先观望、摸清底细再说", d:"central"}
+  ]},
+  {q:"你更习惯怎样表达情绪？", options:[
+    {t:"豁达疏解、一笑而过", d:"west"},
+    {t:"冷静分析、不被情绪带跑", d:"urban"},
+    {t:"直接表露、喜怒分明", d:"north"},
+    {t:"细腻含蓄、藏在心里", d:"south"}
+  ]},
+  {q:"你处理人情的方式？", options:[
+    {t:"心思剔透、懂得人情往来", d:"watery"},
+    {t:"宽厚待人、不记小怨", d:"west"},
+    {t:"精明算账、人情有来有往", d:"urban"},
+    {t:"实在重诺、答应就办到", d:"central"}
+  ]},
+  {q:"你骨子里更欣赏哪种人？", options:[
+    {t:"敞亮大气、敢作敢当", d:"north"},
+    {t:"温柔周到、善解人意", d:"south"},
+    {t:"眼界开阔、见识多元", d:"coastopen"},
+    {t:"忠厚本分、值得托付", d:"central"}
+  ]},
+  {q:"面对压力，你的本能？", options:[
+    {t:"灵机一动、找巧办法", d:"watery"},
+    {t:"看淡得失、顺其自然", d:"west"},
+    {t:"理清头绪、高效解决", d:"urban"},
+    {t:"硬扛顶住、不轻易认输", d:"north"}
+  ]},
+  {q:"你更偏爱哪种环境氛围？", options:[
+    {t:"温润安静、人情细腻", d:"south"},
+    {t:"开放热闹、人流交汇", d:"coastopen"},
+    {t:"沉稳踏实、邻里熟识", d:"central"},
+    {t:"灵秀雅致、有水有景", d:"watery"}
+  ]},
+  {q:"你做决定更靠？", options:[
+    {t:"心胸开阔、不纠结细节", d:"west"},
+    {t:"理性权衡、算清利弊", d:"urban"},
+    {t:"义气直觉、凭本心", d:"north"},
+    {t:"温和判断、顾及众人感受", d:"south"}
+  ]},
+  {q:"你与人相处的距离感？", options:[
+    {t:"开放亲近、容易交心", d:"coastopen"},
+    {t:"稳重持守、不轻信人", d:"central"},
+    {t:"细腻体贴、保持分寸", d:"watery"},
+    {t:"洒脱随性、不黏不绑", d:"west"}
+  ]},
+  {q:"你更看重关系里的什么？", options:[
+    {t:"坦诚干脆、不绕弯子", d:"urban"},
+    {t:"豪爽仗义、互相撑腰", d:"north"},
+    {t:"温柔呵护、彼此懂得", d:"south"},
+    {t:"包容开放、接纳差异", d:"coastopen"}
+  ]},
+  {q:"你花钱和过日子的风格？", options:[
+    {t:"厚道节俭、量入为出", d:"central"},
+    {t:"心思细、安排精巧", d:"watery"},
+    {t:"豁达大方、不计较小钱", d:"west"},
+    {t:"精明盘算、讲究性价比", d:"urban"}
+  ]},
+  {q:"你骨子里更偏豪爽还是内敛？", options:[
+    {t:"豪爽外向、场面撑得起", d:"north"},
+    {t:"内敛含蓄、不张扬", d:"south"},
+    {t:"开放外向、乐于表现", d:"coastopen"},
+    {t:"厚重内敛、少说多做", d:"central"}
+  ]},
+  {q:"你更习惯怎样待客？", options:[
+    {t:"灵秀周到、安排得巧", d:"watery"},
+    {t:"热情随意、不拘礼数", d:"west"},
+    {t:"干练利落、招呼到位", d:"urban"},
+    {t:"豪爽实在、好酒好肉相待", d:"north"}
+  ]},
+  {q:"面对新鲜事物，你？", options:[
+    {t:"温和观望、慢慢接受", d:"south"},
+    {t:"乐于尝试、好奇接触", d:"coastopen"},
+    {t:"谨慎稳妥、先看再说", d:"central"},
+    {t:"心思灵动、一学就会", d:"watery"}
+  ]},
+  {q:"你情绪平复的方式？", options:[
+    {t:"看开看淡、出去走走", d:"west"},
+    {t:"理清现实、找解法", d:"urban"},
+    {t:"找人直说、把气发出来", d:"north"},
+    {t:"独自消化、温柔待己", d:"south"}
+  ]},
+  {q:"你更偏爱的人际圈子？", options:[
+    {t:"熟人稳定、往来长久", d:"central"},
+    {t:"灵秀相投、趣味相合", d:"watery"},
+    {t:"随性自在、来去随意", d:"west"},
+    {t:"精干务实、各有所长", d:"urban"}
+  ]},
+  {q:"你骨子里的处世态度？", options:[
+    {t:"磊落坦荡、行得正坐得直", d:"north"},
+    {t:"温和圆融、与人为善", d:"south"},
+    {t:"通达随和、不设成见", d:"coastopen"},
+    {t:"忠厚本分、守好自己的位", d:"central"}
+  ]},
+  {q:"你表达不满时？", options:[
+    {t:"含蓄提醒、点到为止", d:"watery"},
+    {t:"豁达不较真、放下了事", d:"west"},
+    {t:"理性指出、讲清道理", d:"urban"},
+    {t:"直接表明、不憋着", d:"north"}
+  ]},
+  {q:"你更愿意为什么付出？", options:[
+    {t:"温情关怀、照顾身边人", d:"south"},
+    {t:"开放机会、拓宽见识", d:"coastopen"},
+    {t:"责任承诺、守住本分", d:"central"},
+    {t:"精巧技艺、打磨喜好", d:"watery"}
+  ]},
+  {q:"你对规矩和人情的态度？", options:[
+    {t:"洒脱自在、规矩看场合", d:"west"},
+    {t:"精明务实、人情算明白", d:"urban"},
+    {t:"重情重义、义气为先", d:"north"},
+    {t:"谦和有礼、人情柔软", d:"south"}
+  ]},
+  {q:"你骨子里的生活智慧？", options:[
+    {t:"宽厚稳重、沉得住气", d:"central"},
+    {t:"灵透聪明、心思活络", d:"watery"},
+    {t:"豁达通透、知足常乐", d:"west"},
+    {t:"干练现实、懂得经营", d:"urban"}
+  ]},
+  {q:"你更适合哪种团队氛围？", options:[
+    {t:"豪爽直接、并肩干活", d:"north"},
+    {t:"温和融洽、互相体谅", d:"south"},
+    {t:"多元开放、信息流通", d:"coastopen"},
+    {t:"踏实稳重、各司其职", d:"central"}
+  ]},
+  {q:"你待人的热情程度？", options:[
+    {t:"灵秀贴心、细处见情", d:"watery"},
+    {t:"热情爽朗、大方好客", d:"west"},
+    {t:"干练客气、点到为止", d:"urban"},
+    {t:"热情外放、主动张罗", d:"north"}
+  ]},
+  {q:"你更习惯怎样的沟通？", options:[
+    {t:"委婉含蓄、顾及颜面", d:"south"},
+    {t:"开放轻松、话题广泛", d:"coastopen"},
+    {t:"实在直白、不绕弯子", d:"central"},
+    {t:"机敏善谈、见什么人说什么话", d:"watery"}
+  ]},
+  {q:"你骨子里更念旧还是求新？", options:[
+    {t:"看得开、愿意换活法", d:"west"},
+    {t:"讲效率、追新鲜手段", d:"urban"},
+    {t:"豪爽爽利、不拘旧套", d:"north"},
+    {t:"温和念旧、珍惜情意", d:"south"}
+  ]},
+  {q:"你处理冲突的风格？", options:[
+    {t:"稳妥调解、顾全大体", d:"central"},
+    {t:"巧言化解、灵活转弯", d:"watery"},
+    {t:"一笑而过、不和人结仇", d:"west"},
+    {t:"直奔主题、干脆解决", d:"urban"}
+  ]},
+  {q:"你更看重个人还是集体？", options:[
+    {t:"集体为先、讲义气护同伴", d:"north"},
+    {t:"顾及他人、和善相处", d:"south"},
+    {t:"开放协作、融合不同人", d:"coastopen"},
+    {t:"本分守责、配合团队", d:"central"}
+  ]},
+  {q:"你骨子里的脾气？", options:[
+    {t:"灵秀敏感、心思细", d:"watery"},
+    {t:"宽厚随和、不易动怒", d:"west"},
+    {t:"理性克制、情绪平稳", d:"urban"},
+    {t:"直率刚烈、喜怒分明", d:"north"}
+  ]},
+  {q:"你理想的日常相处？", options:[
+    {t:"温和相伴、细水长流", d:"south"},
+    {t:"开放交流、见多识广", d:"coastopen"},
+    {t:"安稳踏实、彼此信赖", d:"central"},
+    {t:"精巧有趣、灵动有味", d:"watery"}
+  ]},
+  {q:"你对自己性格的评价？", options:[
+    {t:"豁达洒脱、活得不累", d:"west"},
+    {t:"精明干练、反应很快", d:"urban"},
+    {t:"豪爽仗义、值得深交", d:"north"},
+    {t:"温柔和善、不爱与人争", d:"south"}
+  ]},
+  {q:"哪种生活状态最像你？", options:[
+    {t:"开放通达、走南闯北", d:"coastopen"},
+    {t:"厚重安稳、安居乐业", d:"central"},
+    {t:"灵秀闲适、自得其乐", d:"watery"},
+    {t:"豁达自由、随遇而安", d:"west"}
+  ]},
+  {q:"剥去环境影响，你骨子里的人格倾向？", options:[
+    {t:"精明现实、善于经营", d:"urban"},
+    {t:"豪爽磊落、义气为先", d:"north"},
+    {t:"温润体贴、柔软包容", d:"south"},
+    {t:"开放随和、接纳差异", d:"coastopen"}
+  ]}
+];
+
+const PERSONAS = {
+  north:{
+    name:"哈尔滨", title:"坦荡仗义者", avatar:"哈",
+    traits:["直率豪爽","讲义气","不拘小节","外向热忱"],
+    reason:"你待人直接、热情大方，遇事不绕弯子，看重义气和担当，有话敢说、有事敢扛。整体偏豪爽外放的气质，在关系里习惯主动撑腰、坦荡相处。",
+    scenes:["需要坦诚直接的交往","讲义气、共进退的同伴","需要魄力和担当的场合","热络外向的社交环境"],
+    careers:["豪爽直爽型伙伴","仗义担当的同行者","外向主动的角色气质"],
+    hidden:"你的隐藏优势是「坦率与义气」——你不玩心眼，答应的事就负责到底，这种磊落很容易让人愿意信任和追随。",
+    egg:"彩蛋：朋友有事，你总是第一个站出来。",
+    quote:"“敞亮做人，义气做事。”",
+    banner:"linear-gradient(160deg,#b86a4a,#8a4530)"
+  },
+  south:{
+    name:"福州", title:"温柔体贴者", avatar:"福",
+    traits:["温和内敛","细腻体贴","含蓄委婉","善解人意"],
+    reason:"你心思细、性子柔，习惯顾及他人感受，情绪表达含蓄而周到。整体偏温润内敛的气质，在关系里擅长照顾人、共情人，相处起来柔和舒服。",
+    scenes:["需要情绪照顾的关系","温和融洽的相处氛围","体贴入微的日常交往","细腻共情的协作环境"],
+    careers:["温柔体贴型伙伴","善解人意的同行者","细腻包容的角色气质"],
+    hidden:"你的隐藏优势是「细腻共情力」——你能察觉到别人没说出口的需要，这种温柔的体贴会让人安心又亲近。",
+    egg:"彩蛋：别人一句客气，你会放在心上很久。",
+    quote:"“温柔不是软弱，是心里装着别人。”",
+    banner:"linear-gradient(160deg,#6f9eb0,#48788a)"
+  },
+  coastopen:{
+    name:"宁波", title:"通达外向者", avatar:"宁",
+    traits:["开放外向","接纳多元","眼界开阔","灵活随和"],
+    reason:"你对新人和新事物接受度高，圈子开放、话题广泛，不抱成见。整体偏开放通达的气质，容易和不同背景的人聊到一起，适应多元环境。",
+    scenes:["需要接触多元人群的场合","开放交流、信息流通的环境","乐于尝试新鲜事物的方向","跨地域跨圈子的交往"],
+    careers:["开放社交型伙伴","对外联络的同行者","灵活通达的角色气质"],
+    hidden:"你的隐藏优势是「包容与适应力」——你不设防备，能接纳差异，这种开放会帮你连接更多人和机会。",
+    egg:"彩蛋：走到哪都能跟当地人聊上几句。",
+    quote:"“多看看世界，心就不容易窄。”",
+    banner:"linear-gradient(160deg,#4f8fb0,#36607a)"
+  },
+  central:{
+    name:"郑州", title:"忠厚可靠者", avatar:"郑",
+    traits:["稳重踏实","厚道实在","重诺守责","沉稳持守"],
+    reason:"你做事稳妥、为人厚道，讲规矩、重承诺，习惯守好自己的本分。整体偏厚重内敛的气质，在关系里给人可靠、值得托付的感觉。",
+    scenes:["需要责任和承诺的相处","稳重踏实的协作环境","熟人稳定的长期关系","讲求本分规矩的场合"],
+    careers:["稳重可靠型伙伴","守责担当的同行者","厚道务实的角色气质"],
+    hidden:"你的隐藏优势是「稳重与信用」——你少说多做、说到做到，这种踏实持守会随时间变成别人信任你的底气。",
+    egg:"彩蛋：答应别人的事，你很少食言。",
+    quote:"“守好本分，比什么都踏实。”",
+    banner:"linear-gradient(160deg,#8a7a5a,#5e5238)"
+  },
+  watery:{
+    name:"无锡", title:"剔透灵慧者", avatar:"锡",
+    traits:["心思灵巧","细腻通透","审美雅致","聪明活络"],
+    reason:"你心思灵透、反应细腻，看人看事有敏锐的观察力，说话做事有分寸也有巧劲。整体偏灵秀精巧的气质，在相处中显得聪明剔透、雅致贴心。",
+    scenes:["需要细腻心思的场合","审美与细节相关的环境","灵巧变通的协作任务","讲究分寸的人际往来"],
+    careers:["灵秀聪慧型伙伴","心思细腻的同行者","精巧灵动的角色气质"],
+    hidden:"你的隐藏优势是「剔透与巧思」——你能很快读懂局面、找到轻巧办法，这种灵敏在复杂人际和细节事务里很吃香。",
+    egg:"彩蛋：细节里的小情绪，你一眼就能察觉。",
+    quote:"“心思灵透，日子才过得细。”",
+    banner:"linear-gradient(160deg,#5f9e94,#3f756d)"
+  },
+  west:{
+    name:"拉萨", title:"随性开阔者", avatar:"拉",
+    traits:["豁达洒脱","心胸开阔","随遇而安","乐观随性"],
+    reason:"你看得开、不纠结，对得失和约束都比较松弛，习惯顺其自然、不往心里去。整体偏豁达自由的气质，在关系里随和宽厚，不爱计较和黏绑。",
+    scenes:["需要放下压力的环境","轻松随性的相处方式","不拘小节的同伴关系","自由度高的生活方式"],
+    careers:["豁达随性型伙伴","宽厚乐观的同行者","洒脱自在的角色气质"],
+    hidden:"你的隐藏优势是「通透与松弛感」——你不容易被小事困住，能自己消化情绪，这种开阔会让身边人也觉得轻松。",
+    egg:"彩蛋：烦心事睡一觉，你多半就放下了。",
+    quote:"“天地宽一点，心事就轻一点。”",
+    banner:"linear-gradient(160deg,#c09a5a,#8f7034)"
+  },
+  urban:{
+    name:"香港", title:"干练通透者", avatar:"港",
+    traits:["精明干练","反应快","讲效率","现实通透"],
+    reason:"你脑子转得快、做事讲效率，懂得权衡现实利弊，也擅长灵活周旋。整体偏精明务实的气质，在关系和事务里理性通透，能把事情打理得利落清楚。",
+    scenes:["需要效率和理性判断的场合","干练务实的协作环境","资源与人情的周旋往来","讲现实回报的相处方式"],
+    careers:["精明干练型伙伴","务实通透的同行者","机敏现实的角色气质"],
+    hidden:"你的隐藏优势是「机敏与经营力」——你反应快、看得透，既能保护自己，也能把现实关系和事情理顺，这种干练很实用。",
+    egg:"彩蛋：遇到事你先算利弊，再谈情绪。",
+    quote:"“看得透，才能走得稳。”",
+    banner:"linear-gradient(160deg,#5d6a70,#3a454b)"
+  }
+};
+
+let current = 0;
+let answers = new Array(QUESTIONS.length).fill(null);
+const $ = id => document.getElementById(id);
+
+function showView(name){
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+  $(name).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function startQuiz(){ current=0; answers=new Array(QUESTIONS.length).fill(null); showView("quiz"); renderQ(false); }
+function renderQ(animate=true){
+  const q=QUESTIONS[current];
+  $("stepText").textContent=(current+1)+" / "+QUESTIONS.length;
+  $("barFill").style.width=(current/QUESTIONS.length*100)+"%";
+  $("qIndex").textContent="第 "+(current+1)+" 题";
+  $("qTitle").textContent=q.q;
+  const box=$("opts"); box.innerHTML="";
+  const letters=["A","B","C","D"];
+  q.options.forEach((op,i)=>{
+    const div=document.createElement("div");
+    div.className="opt"+(answers[current]===i?" selected":"");
+    div.innerHTML=`<div class="badge">${letters[i]}</div><div class="txt">${op.t}</div>`;
+    div.onclick=()=>selectOption(i);
+    box.appendChild(div);
+  });
+  $("btnNext").textContent=current===QUESTIONS.length-1?"查看结果":"下一题";
+  $("btnBack").style.visibility=current===0?"hidden":"visible";
+  if(animate){const card=$("qCard");card.classList.remove("enter");void card.offsetWidth;card.classList.add("enter");}
+}
+function selectOption(i){ answers[current]=i; [...$("opts").children].forEach((el,idx)=>el.classList.toggle("selected",idx===i)); }
+function nextQ(){
+  if(answers[current]===null){ $("qCard").animate([{transform:"translateX(0)"},{transform:"translateX(-8px)"},{transform:"translateX(8px)"},{transform:"translateX(0)"}],{duration:300}); return; }
+  if(current<QUESTIONS.length-1){current++;renderQ();}else{finish();}
+}
+function prevQ(){ if(current>0){current--;renderQ();} }
+
+function calcScores(){
+  const scores={}; Object.keys(DIMS).forEach(k=>scores[k]=0);
+  answers.forEach((ans,qi)=>{ if(ans===null)return; scores[QUESTIONS[qi].options[ans].d]+=3; });
+  return scores;
+}
+function pickPersona(scores){ const order=Object.keys(PERSONAS);let best=order[0]; order.forEach(k=>{if(scores[k]>scores[best])best=k;}); return best; }
+function finish(){ const scores=calcScores(); renderResult(pickPersona(scores),scores); showView("result"); }
+function renderResult(key,scores){
+  const p=PERSONAS[key]; const max=Math.max(1,...Object.values(scores));
+  const bars=Object.keys(DIMS).map(k=>{const w=Math.round(scores[k]/max*100);return `<div class="bar-row"><div class="bl">${DIMS[k].label}</div><div class="bt"><i style="width:${w}%"></i></div><div class="bv">${scores[k]}</div></div>`;}).join("");
+  $("resultCard").innerHTML=`
+    <div class="result-banner" style="background:${p.banner}">
+      <div class="r-avatar">${p.avatar}</div>
+      <div class="r-kicker">和 你 气 质 相 近 的 城 市</div>
+      <div class="r-name">${p.name}</div>
+      <div class="r-cat">${p.title} · 与你高度契合</div>
+    </div>
+    <div class="r-quote">${p.quote}</div>
+    <div class="r-body">
+      <div class="r-block"><h3>气质标签</h3><div class="trait-list">${p.traits.map(t=>`<span>${t}</span>`).join("")}</div></div>
+      <div class="r-block"><h3>匹配理由</h3><p>${p.reason}</p></div>
+      <div class="r-block"><h3>适合相处场景</h3><div class="trait-list">${p.scenes.map(t=>`<span>${t}</span>`).join("")}</div></div>
+      <div class="r-block"><h3>相关性格参考</h3><div class="trait-list">${p.careers.map(t=>`<span>${t}</span>`).join("")}</div><p class="r-note">* 人格类型仅为趣味联想，不代表真实地域归属。</p></div>
+      <div class="r-block"><h3>隐藏优势</h3><p>${p.hidden}</p></div>
+      <div class="r-block"><h3>趣味彩蛋</h3><div class="egg">${p.egg}</div></div>
+      <div class="r-block"><h3>你的七维画像</h3><div class="bars">${bars}</div></div>
+    </div>`;
+}
+function restart(){ showView("home"); }
+if(QUESTIONS.length!==40) console.warn("题目数量为 "+QUESTIONS.length+"，预期 40");
+</script>
+</body>
+</html>
